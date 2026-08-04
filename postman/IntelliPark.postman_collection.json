@@ -1,0 +1,21 @@
+{
+  "info": {"name":"IntelliPark API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:3000"},{"key":"token","value":""}],
+  "item":[
+    {"name":"Auth","item":[
+      {"name":"Registro","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nombre\":\"Cliente Demo\",\"correo\":\"cliente@demo.com\",\"password\":\"123456\"}"},"url":"{{baseUrl}}/api/auth/register"}},
+      {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"correo\":\"admin@intellipark.com\",\"password\":\"Admin123*\"}"},"url":"{{baseUrl}}/api/auth/login"}},
+      {"name":"Perfil","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/auth/perfil"}}
+    ]},
+    {"name":"Vehículos","item":[
+      {"name":"Listar","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/vehiculos"}},
+      {"name":"Crear","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"placa\":\"ABC123\",\"marca\":\"Toyota\",\"modelo\":\"Corolla\",\"color\":\"Blanco\",\"tipo\":\"Automovil\"}"},"url":"{{baseUrl}}/api/vehiculos"}}
+    ]},
+    {"name":"Parqueaderos","item":[
+      {"name":"Listar","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/parqueaderos"}},
+      {"name":"Crear ADMIN","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"nombre\":\"Parqueadero Central\",\"direccion\":\"Calle 10 #15-20\",\"capacidad\":100}"},"url":"{{baseUrl}}/api/parqueaderos"}}
+    ]},
+    {"name":"Reservas","item":[{"name":"Listar","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/reservas"}}]},
+    {"name":"Pagos","item":[{"name":"Listar","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/pagos"}}]}
+  ]
+}

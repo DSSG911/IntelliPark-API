@@ -1,0 +1,27 @@
+CREATE TABLE "Reserva" (
+  "id" SERIAL NOT NULL,
+  "usuarioId" INTEGER NOT NULL,
+  "vehiculoId" INTEGER NOT NULL,
+  "parqueaderoId" INTEGER NOT NULL,
+  "fecha" TIMESTAMP(3) NOT NULL,
+  "estado" TEXT NOT NULL DEFAULT 'PENDIENTE',
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT "Reserva_pkey" PRIMARY KEY ("id")
+);
+CREATE TABLE "Pago" (
+  "id" SERIAL NOT NULL,
+  "reservaId" INTEGER NOT NULL,
+  "usuarioId" INTEGER NOT NULL,
+  "monto" DOUBLE PRECISION NOT NULL,
+  "metodo" TEXT NOT NULL,
+  "estado" TEXT NOT NULL DEFAULT 'APROBADO',
+  "referencia" TEXT NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT "Pago_pkey" PRIMARY KEY ("id")
+);
+CREATE UNIQUE INDEX "Pago_referencia_key" ON "Pago"("referencia");
+ALTER TABLE "Reserva" ADD CONSTRAINT "Reserva_usuarioId_fkey" FOREIGN KEY ("usuarioId") REFERENCES "Usuario"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Reserva" ADD CONSTRAINT "Reserva_vehiculoId_fkey" FOREIGN KEY ("vehiculoId") REFERENCES "Vehiculo"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Reserva" ADD CONSTRAINT "Reserva_parqueaderoId_fkey" FOREIGN KEY ("parqueaderoId") REFERENCES "Parqueadero"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Pago" ADD CONSTRAINT "Pago_reservaId_fkey" FOREIGN KEY ("reservaId") REFERENCES "Reserva"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Pago" ADD CONSTRAINT "Pago_usuarioId_fkey" FOREIGN KEY ("usuarioId") REFERENCES "Usuario"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

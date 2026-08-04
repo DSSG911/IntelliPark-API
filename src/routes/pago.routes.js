@@ -1,0 +1,1 @@
+const express=require('express');const router=express.Router();const c=require('../controllers/pago.controller');const auth=require('../middlewares/auth.middleware');router.use(auth);router.post('/',c.crear);router.get('/',c.listar);module.exports=router;

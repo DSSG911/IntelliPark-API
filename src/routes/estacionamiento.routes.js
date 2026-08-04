@@ -1,0 +1,10 @@
+const express=require('express'); const router=express.Router();
+const c=require('../controllers/estacionamiento.controller'); const auth=require('../middlewares/auth.middleware'); const role=require('../middlewares/role.middleware');
+router.use(auth);
+router.post('/', role('ADMIN'), c.crearEstacionamiento);
+router.get('/', c.obtenerEstacionamientos);
+router.get('/:id', c.obtenerEstacionamientoPorId);
+router.put('/:id', role('ADMIN'), c.actualizarEstacionamiento);
+router.patch('/:id/salida', role('ADMIN'), c.registrarSalida);
+router.delete('/:id', role('ADMIN'), c.eliminarEstacionamiento);
+module.exports=router;

@@ -1,0 +1,2 @@
+const express=require('express'); const router=express.Router(); const c=require('../controllers/parqueadero.controller'); const auth=require('../middlewares/auth.middleware'); const role=require('../middlewares/role.middleware');
+router.use(auth); router.post('/',role('ADMIN'),c.crearParqueadero); router.get('/',c.obtenerParqueaderos); router.get('/:id',c.obtenerParqueaderoPorId); router.put('/:id',role('ADMIN'),c.actualizarParqueadero); router.delete('/:id',role('ADMIN'),c.eliminarParqueadero); module.exports=router;

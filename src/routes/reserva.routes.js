@@ -1,0 +1,2 @@
+const express=require('express');const router=express.Router();const c=require('../controllers/reserva.controller');const auth=require('../middlewares/auth.middleware');const role=require('../middlewares/role.middleware');
+router.use(auth);router.post('/',c.crear);router.get('/',c.listar);router.get('/:id',c.obtener);router.put('/:id',role('ADMIN'),c.actualizar);router.patch('/:id/cancelar',c.cancelar);module.exports=router;

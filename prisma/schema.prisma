@@ -1,0 +1,96 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+
+model Parqueadero {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  direccion   String
+  capacidad   Int
+  disponibles Int
+  createdAt   DateTime @default(now())
+
+  estacionamientos Estacionamiento[]
+  reservas Reserva[]
+}
+
+model Usuario {
+  id          Int      @id @default(autoincrement())
+  usuarioid   String   @unique
+  nombre      String
+  correo      String   @unique
+  password    String
+  rol         String   @default("CLIENTE")
+  vehiculos   Vehiculo[]
+  reservas    Reserva[]
+  pagos       Pago[]
+  createdAt   DateTime @default(now())
+}
+
+model Vehiculo {
+
+  id          Int      @id @default(autoincrement())
+  placa       String   @unique
+  marca       String
+  modelo      String
+  color       String
+  tipo        String
+  usuarioId   Int
+  usuario     Usuario @relation(fields: [usuarioId], references: [id])
+
+  createdAt   DateTime @default(now())
+
+  estacionamientos Estacionamiento[]
+  reservas Reserva[]
+}
+
+model Estacionamiento {
+  id          Int      @id @default(autoincrement())
+  parqueaderoId Int
+  parqueadero Parqueadero @relation(fields: [parqueaderoId], references: [id])
+  vehiculoId  Int
+  vehiculo    Vehiculo @relation(fields: [vehiculoId], references: [id])
+  horaEntrada DateTime
+  horaSalida  DateTime?
+  estado      String   @default("OCUPADO")
+  createdAt   DateTime @default(now())
+}
+
+model Reserva {
+  id            Int      @id @default(autoincrement())
+  usuarioId     Int
+  usuario       Usuario  @relation(fields: [usuarioId], references: [id])
+  vehiculoId    Int
+  vehiculo      Vehiculo @relation(fields: [vehiculoId], references: [id])
+  parqueaderoId Int
+  parqueadero   Parqueadero @relation(fields: [parqueaderoId], references: [id])
+  fecha         DateTime
+  estado        String   @default("PENDIENTE")
+  createdAt     DateTime @default(now())
+  pagos         Pago[]
+}
+
+model Pago {
+  id        Int      @id @default(autoincrement())
+  reservaId Int
+  reserva   Reserva  @relation(fields: [reservaId], references: [id])
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+  monto     Float
+  metodo    String
+  estado    String   @default("APROBADO")
+  referencia String  @unique
+  createdAt DateTime @default(now())
+}

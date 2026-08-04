@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/vehiculo.controller');
+const verificarToken = require('../middlewares/auth.middleware');
+router.use(verificarToken);
+router.post('/', c.crearVehiculo);
+router.get('/', c.obtenerVehiculos);
+router.get('/:id', c.obtenerVehiculoPorId);
+router.put('/:id', c.actualizarVehiculo);
+router.delete('/:id', c.eliminarVehiculo);
+module.exports = router;

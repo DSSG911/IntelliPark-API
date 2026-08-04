@@ -1,0 +1,3 @@
+require('dotenv').config();
+const bcrypt=require('bcrypt'); const {PrismaClient}=require('@prisma/client'); const {randomUUID}=require('crypto'); const prisma=new PrismaClient();
+(async()=>{const hash=await bcrypt.hash('Admin123*',10);await prisma.usuario.upsert({where:{correo:'admin@intellipark.com'},update:{rol:'ADMIN',password:hash},create:{usuarioid:randomUUID(),nombre:'Administrador IntelliPark',correo:'admin@intellipark.com',password:hash,rol:'ADMIN'}});console.log('ADMIN listo: admin@intellipark.com / Admin123*');})().catch(e=>{console.error(e);process.exit(1)}).finally(()=>prisma.$disconnect());
